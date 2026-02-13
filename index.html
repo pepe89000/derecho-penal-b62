@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Derecho Penal · IVASPE BS62</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fef7f2;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #9e2b2b;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #4a1e1e;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #9e2b2b, #771f1f);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #4a1616;
+        }
+        .progreso-card {
+            background: #fff6f0;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #e6cfc7;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #4a1e1e;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #e1cfc7;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #2b7a4b;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #eedad3;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #fef1ec;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #9e2b2b;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #2d1a1a;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #fefaf8;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #ffe9e2;
+            border-color: #c47f7f;
+        }
+        .opcion.selected {
+            background: #ffe2d6;
+            border: 2.2px solid #9e2b2b;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #9e2b2b;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #2e1c1c;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #1f8a5c;
+            color: white;
+            box-shadow: 0 7px 0 #0f5132;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #0f5132; }
+        .btn-revisar {
+            background: #9e2b2b;
+            color: white;
+            box-shadow: 0 7px 0 #5e1a1a;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #5e1a1a; }
+        .btn-reiniciar {
+            background: #bc3b2b;
+            color: white;
+            box-shadow: 0 7px 0 #75281e;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #75281e; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #9e2b2b;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #9e2b2b;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #2b7a4b; background: #ebfff1; }
+        .review-incorrect { border-left-color: #c23b2b; background: #ffeceb; }
+        .review-unanswered { border-left-color: #d18a2c; background: #fff5e2; }
+        .correct { color: #1f8a5c; font-weight: 700; }
+        .incorrect { color: #bc3b2b; font-weight: 700; }
+        .unanswered { color: #b36b1e; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #d6c2c2;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>⚖️ IVASPE 62</h1>
+        <div class="badge">DERECHO PENAL · 30 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 30 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/30</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📘 Derecho Penal · 1er Parcial · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 30 PREGUNTAS DE DERECHO PENAL (SEGÚN .docx)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "DE1",
+            texto: "Pregunta 1: Cuando la pena, por su extensión, pueda considerarse como leve y como menos grave, el delito se considerará, en todo caso, como:",
+            opciones: [
+                "A. Grave",
+                "B. Menos grave",
+                "C. Leve",
+                "D. Doloso"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE2",
+            texto: "Pregunta 2: El delito de lesiones tipificado en el artículo 147.2 del Código Penal...",
+            opciones: [
+                "A. Es un delito leve.",
+                "B. Sólo es perseguible mediante denuncia de la persona agraviada o de su representante legal.",
+                "C. Se castiga con la pena de multa de 3 a 18 meses.",
+                "D. Es un delito leve, sólo es perseguible mediante denuncia de la persona agraviada o de su representante legal."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DE3",
+            texto: "Pregunta 3: El artículo 169 del Código Penal castiga al que amenazare a otro con causarle a él, a su familia o a otras personas con las que esté íntimamente vinculado:",
+            opciones: [
+                "A. Un mal que constituya delito de homicidio.",
+                "B. Un mal que constituya delito de lesiones.",
+                "C. Un mal que constituya delito de aborto.",
+                "D. Todas las respuestas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DE4",
+            texto: "Pregunta 4: El exhibicionismo o provocación sexual realizado ante mayores de edad:",
+            opciones: [
+                "A. Constituye delito leve tipificado en el artículo 185.2 del Código Penal.",
+                "B. Constituye infracción administrativa a la Ley Orgánica 4/2015 sobre Protección de la Seguridad Ciudadana.",
+                "C. Las dos anteriores son correctas.",
+                "D. Las dos son incorrectas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE5",
+            texto: "Pregunta 5: Si al cometer el delito de hurto del 234 del Código Penal, se hubieran neutralizado, eliminado o inutilizado los dispositivos de alarma o seguridad instalados en las cosas sustraídas:",
+            opciones: [
+                "A. Se castigará el hecho como delito de robo con fuerza del artículo 240 del Código Penal.",
+                "B. Se castigará el hecho como delito de robo con fuerza agravado.",
+                "C. Se impondrán las penas establecidas, para cada caso, en su mitad superior.",
+                "D. Se impondrán las penas de multa de 1 a 3 meses y la de trabajos en beneficio de la comunidad de 1 a 30 días."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE6",
+            texto: "Pregunta 6: El que con conocimiento de un delito y sin haber intervenido en él, auxiliara a los autores para que se beneficien del precio del delito, sin ánimo de lucro, comete:",
+            opciones: [
+                "A. Encubrimiento.",
+                "B. Receptación.",
+                "C. Cooperación necesaria.",
+                "D. Ninguna es correcta."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE7",
+            texto: "Pregunta 7: Cuando es de aplicación la excusa absolutoria recogida en el artículo 268 del Código Penal:",
+            opciones: [
+                "A. Siempre que no concurra la violencia, intimidación o abuso de vulnerabilidad de la víctima.",
+                "B. Siempre que sean personas afines",
+                "C. Siempre que no concurra fuerza en las cosas.",
+                "D. Siempre que haya convivencia."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE8",
+            texto: "Pregunta 8: Un inicial hurto, puede transmutarse en robo violento:",
+            opciones: [
+                "A. Si la violencia se ejerce con anterioridad a la consumación delictiva, como medio para conseguir el apoderamiento.",
+                "B. Si la violencia se ejerce con posterioridad al desapoderamiento, aunque se haya consumado el apoderamiento.",
+                "C. Si la violencia se ejerce con anterioridad.",
+                "D. Todas las anteriores son falsas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE9",
+            texto: "Pregunta 9: Sustraer una bicicleta estacionada en la calle, cortando para ello la cadena que la asegura:",
+            opciones: [
+                "A. Constituye un delito de robo por inutilización del sistema específico de guarda.",
+                "B. Constituye delito de hurto, al no concurrir la fuerza típica del robo.",
+                "C. Constituye robo de uso de vehículo a motor.",
+                "D. Constituye apropiación indebida."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE10",
+            texto: "Pregunta 10: El que utilizando de forma fraudulenta una tarjeta de débito, retírese efectivo en un cajero automático:",
+            opciones: [
+                "A. Comete un delito leve de estafa informática, si el valor de lo defraudado no excede de 400 euros.",
+                "B. Comete un delito de robo con fuerza, al utilizar una llave falsa.",
+                "C. Comete un delito menos grave de estafa informática.",
+                "D. Comete un delito de apropiación indebida."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE11",
+            texto: "Pregunta 11: La persona que realiza un acto que atenta contra la libertad sexual de otra persona, sin su consentimiento:",
+            opciones: [
+                "A. Comete un delito de abusos sexuales.",
+                "B. Comete un delito de agresión sexual.",
+                "C. Comete un delito contra la integridad moral.",
+                "D. Ninguna respuesta es correcta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE12",
+            texto: "Pregunta 12: El que por imprudencia causare la muerte a otro:",
+            opciones: [
+                "A. Comete un delito de homicidio, si la imprudencia es considerada, al menos, como imprudencia menos grave.",
+                "B. Comete un delito leve de homicidio, si la imprudencia es considerada como leve.",
+                "C. Comete un delito de homicidio en grado de tentativa, al no existir dolo.",
+                "D. Todas las respuestas son correctas."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE13",
+            texto: "Pregunta 13: Constituye agresión sexual:",
+            opciones: [
+                "A. El ataque a la libertad sexual en el que existe acceso carnal.",
+                "B. El ataque a la libertad sexual en el que existe violencia o intimidación.",
+                "C. El ataque a la libertad sexual en el que existe ausencia de consentimiento.",
+                "D. Cualquier ataque a la libertad sexual."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DE14",
+            texto: "Pregunta 14: En el delito de resistencia:",
+            opciones: [
+                "A. Se diferencia del atentado en la inexistencia de acometimiento directo al agente de la autoridad.",
+                "B. Admite la existencia de cierta violencia física, si bien de carácter defensivo o neutralizador.",
+                "C. Puede ser constitutiva de delito, o infracción administrativa en función de la gravedad e intensidad de la misma.",
+                "D. Todas las anteriores son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DE15",
+            texto: "Pregunta 15: La alevosía se caracteriza por...",
+            opciones: [
+                "A. El aseguramiento de la comisión impune del delito",
+                "B. La agresividad con la que se desarrolla la acción",
+                "C. El lugar de comisión del delito",
+                "D. El ánimo de causar un gran daño al perjudicado"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE16",
+            texto: "Pregunta 16: Dentro de los delitos de acoso sexual, podemos encontrar:",
+            opciones: [
+                "A. Delito de acoso sexual horizontal y vertical",
+                "B. Delitos de acoso horizontal",
+                "C. Delito de acoso vertical",
+                "D. Que en el acoso se usen armas o instrumentos peligrosos."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE17",
+            texto: "Pregunta 17: Cuando el Código Penal hace referencia en los delitos de agresión sexual a menores de edad, ¿qué tenemos que tener en cuenta?",
+            opciones: [
+                "A. Que la edad del menor sea de 16 años",
+                "B. Que la edad del menor sea inferior a 18 años.",
+                "C. No tiene relevancia jurídica la edad del menor",
+                "D. La edad del menor viene vinculada en el grado de madurez y condición fisiológica"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE18",
+            texto: "Pregunta 18: Todo ilícito penal, está compuesto por dos elementos del tipo, indique cuales son:",
+            opciones: [
+                "A. Elemento objetivo y elemento circunstancial tipo",
+                "B. Elemento objetivo y subjetivo del tipo",
+                "C. Elemento medial y causal del tipo",
+                "D. Elemento del tipo y elemento de culpabilidad"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE19",
+            texto: "Pregunta 19: En un delito cuya pena compuesta o alternativa, se hallen una pena en su extensión sea considerada delito leve y la otra por su extensión sea considerada como delito menos grave:",
+            opciones: [
+                "A. Consideraremos siempre el delito como grave.",
+                "B. Consideraremos el delito como leve",
+                "C. Consideraremos el delito como menos grave",
+                "D. Consideraremos el delito a voluntad del Sujeto Activo"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE20",
+            texto: "Pregunta 20: En el Código Penal que tipos de delitos existe:",
+            opciones: [
+                "A. Delitos públicos y privados",
+                "B. Delitos públicos, semipúblicos o semiprivados y privados.",
+                "C. Delitos públicos, semipúblicos, semiprivados y privados",
+                "D. Delitos semipúblicos y semiprivados"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE21",
+            texto: "Pregunta 21: Ante el requisito legal de la necesidad de presentar denuncia la persona agraviada o su representante legal para poder perseguir el delito, en la actuación policial tenemos que tener en cuenta que:",
+            opciones: [
+                "A. Es una condición ´´sine qua num´´ para poder actuar policialmente",
+                "B. Es una condición que será preceptiva para la labor policial",
+                "C. Es una condición que será potestativa para la actuación policial",
+                "D. Es una condición preceptiva para el proceso penal, en el ámbito policial se requiere la instrucción de diligencias."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DE22",
+            texto: "Pregunta 22: ¿Qué se requiere para ser autor de un delito menos grave de amenazas leves cuando dichas amenazas vayan dirigidas de la mujer a su pareja o ex pareja hombre?",
+            opciones: [
+                "A. Que las amenazas vayan acompañadas de armas o instrumento peligroso",
+                "B. Que las amenazas vayan acompañadas de insultos que vejen al hombre.",
+                "C. No exige nada más al respecto, solo con las meras amenazas leves sería considerada autora.",
+                "D. Exige además que sean firmes, reales y se presupongan que vayan a cumplir"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE23",
+            texto: "Pregunta 23: En los delitos donde se tenga que tener en cuenta el objeto peligroso. ¿Qué es necesario para que pueda ser tenido en cuenta a la hora de valorar el tipo de lesiones de 147.1 CP?",
+            opciones: [
+                "A. Que el instrumento peligroso esté regulado en el Reglamento de Armas.",
+                "B. El instrumento peligroso no es necesario su descripción",
+                "C. Requiere de una descripción detallada del instrumento peligroso, haciendo constar entre otras cosas tamaño, peso, dimensiones, si existen partes cortantes, etc.",
+                "D. No existe instrumento peligroso como opción a las armas"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE24",
+            texto: "Pregunta 24: Son elementos de toda definición de delito:",
+            opciones: [
+                "A. Acción",
+                "B. Acción, tipicidad, culpabilidad, punibilidad",
+                "C. Acción, tipicidad, culpabilidad, punibilidad, publicidad",
+                "D. Acción, tipicidad, culpabilidad, punibilidad, publicidad y proporcionalidad"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE25",
+            texto: "Pregunta 25: El concurso ideal de delitos supone:",
+            opciones: [
+                "A. Una acción y un resultado lesivo",
+                "B. Varias acciones y varios resultados lesivos",
+                "C. Una acción y varios resultados lesivos",
+                "D. Los bienes materiales que se afectan por delito"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE26",
+            texto: "Pregunta 26: ¿Qué es el bien jurídico protegido en un tipo penal?",
+            opciones: [
+                "A. La pena en años que fija el tipo",
+                "B. La definición de la acción que se castiga",
+                "C. El interés que el legislador pretende proteger",
+                "D. Los bienes materiales que se afectan por el delito"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DE27",
+            texto: "Pregunta 27: La actuación de un agente se ampara en la siguiente causa del art. 20 CP:",
+            opciones: [
+                "A. Legítima defensa",
+                "B. Ejercicio de un deber oficio o cargo",
+                "C. Estado de necesidad subjetivo",
+                "D. 20.1 CP"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DE28",
+            texto: "Pregunta 28: Para la existencia de dolo se exige:",
+            opciones: [
+                "A. Conocimiento y voluntad",
+                "B. Conocimiento y previsión de que no se producirá el resultado por suerte o azar.",
+                "C. Voluntad de realizar el hecho, aunque se ignore que es delito",
+                "D. La B) aunque no haya previsto el resultado lesivo"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE29",
+            texto: "Pregunta 29: El Derecho Penal subjetivo, también llamado derecho a castigar o 'ius puniendi' establece que el poder punitivo corresponde:",
+            opciones: [
+                "A. Al Estado. EN EXCLUSIVA.",
+                "B. A las Administraciones públicas",
+                "C. Al parlamento, en cuanto a que legisla",
+                "D. Al Rey"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DE30",
+            texto: "Pregunta 30: En cuanto a los antecedentes más remotos de nuestro Código Penal, encontramos:",
+            opciones: [
+                "A. El C.P de 1833",
+                "B. El C.P de 1846",
+                "C. El C.P de 1848",
+                "D. El C.P de 1822"
+            ],
+            correcta: "d"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex); // a,b,c,d
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                // Quitar clase 'selected' de todas las opciones de esta pregunta
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                // Añadir clase a la opción seleccionada
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#4a1e1e;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            // texto de la respuesta correcta
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            // texto del usuario
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#9e2b2b;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión (ver respuestas correctas marcadas)
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
